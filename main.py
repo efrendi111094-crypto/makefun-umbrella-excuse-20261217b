@@ -39,6 +39,8 @@ def validate(line: str) -> None:
         raise ValueError("no links allowed")
     if not line.startswith("Sorry I vanished"):
         raise ValueError("must sound like the umbrella itself talking")
+    if not line.endswith(".") or line != line.strip():
+        raise ValueError("must end with a period, no stray whitespace")
 
 
 def main() -> int:
